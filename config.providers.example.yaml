@@ -1,0 +1,64 @@
+# Copy this to config.yaml after adding API keys and rechecking the prices below.
+# Set GROQ_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY in the process environment.
+# For multiple gateway client keys, set GATEWAY_API_KEYS='{"client-secret-1":60,"client-secret-2":120}'.
+app:
+  api_key: "replace-this-with-a-long-random-secret"
+  database_path: "./gateway.sqlite3"
+  max_request_bytes: 1048576
+  requests_per_minute: 60
+  semantic_cache_enabled: false
+  semantic_cache_threshold: 0.94
+  semantic_cache_ttl_seconds: 86400
+providers:
+  - name: groq-cheap
+    kind: openai_compatible
+    base_url: https://api.groq.com/openai/v1
+    api_key_env: GROQ_API_KEY
+    model: openai/gpt-oss-20b
+    model_family: groq-cheap-family
+    role: cheap
+    price_per_million_input_tokens: 0.075
+    price_per_million_output_tokens: 0.30
+    pricing_checked_at: "2026-12-01"
+    timeout_seconds: 25
+    retries: 2
+  - name: gemini-strong
+    kind: openai_compatible
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai
+    api_key_env: GEMINI_API_KEY
+    model: gemini-3.8-flash
+    model_family: gemini-strong-family
+    role: strong
+    price_per_million_input_tokens: 0.75
+    price_per_million_output_tokens: 3.75
+    pricing_checked_at: "2026-12-01"
+    timeout_seconds: 45
+    retries: 2
+  - name: openrouter-judge
+    kind: openai_compatible
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    model: openai/gpt-oss-120b
+    model_family: judge-family
+    role: judge
+    price_per_million_input_tokens: 0.03
+    price_per_million_output_tokens: 0.17
+    pricing_checked_at: "2026-12-01"
+    use_for_gateway: false
+    timeout_seconds: 60
+    retries: 1
+  - name: ollama-local
+    kind: openai_compatible
+    base_url: http://localhost:11434/v1
+    model: gpt-oss:20b
+    model_family: local-family
+    role: default
+    # Token price is zero for local inference; excludes hardware and electricity costs.
+    price_per_million_input_tokens: 0
+    price_per_million_output_tokens: 0
+    pricing_checked_at: "2026-12-01"
+    timeout_seconds: 120
+    retries: 0
+resilience:
+  circuit_failure_threshold: 3
+  circuit_recovery_seconds: 15

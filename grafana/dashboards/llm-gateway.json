@@ -1,0 +1,23 @@
+{
+  "id": null,
+  "uid": "llm-gateway-overview",
+  "title": "LLM Gateway Overview",
+  "tags": ["llm-gateway"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {"id":1,"type":"stat","title":"Requests","gridPos":{"h":5,"w":6,"x":0,"y":0},"targets":[{"expr":"gateway_requests_total","refId":"A"}]},
+    {"id":2,"type":"stat","title":"Estimated provider cost (USD)","gridPos":{"h":5,"w":6,"x":6,"y":0},"targets":[{"expr":"gateway_cost_usd_total","refId":"A"}]},
+    {"id":3,"type":"stat","title":"Cache hits","gridPos":{"h":5,"w":6,"x":12,"y":0},"targets":[{"expr":"gateway_cache_hits_total","refId":"A"}]},
+    {"id":4,"type":"stat","title":"Fallbacks","gridPos":{"h":5,"w":6,"x":18,"y":0},"targets":[{"expr":"gateway_fallback_requests_total","refId":"A"}]},
+    {"id":9,"type":"stat","title":"Cost per 1K requests (USD)","gridPos":{"h":5,"w":6,"x":0,"y":26},"targets":[{"expr":"gateway_cost_per_1k_requests_usd","refId":"A"}]},
+    {"id":10,"type":"stat","title":"Cache hit rate","gridPos":{"h":5,"w":6,"x":6,"y":26},"targets":[{"expr":"gateway_cache_hit_rate","refId":"A"}]},
+    {"id":5,"type":"timeseries","title":"Latency percentiles (ms)","gridPos":{"h":8,"w":12,"x":0,"y":5},"targets":[{"expr":"gateway_latency_p50_ms","legendFormat":"p50","refId":"A"},{"expr":"gateway_latency_p95_ms","legendFormat":"p95","refId":"B"},{"expr":"gateway_latency_p99_ms","legendFormat":"p99","refId":"C"}]},
+    {"id":6,"type":"timeseries","title":"Requests by route","gridPos":{"h":8,"w":12,"x":12,"y":5},"targets":[{"expr":"gateway_route_requests_total","legendFormat":"{{route}}","refId":"A"}]},
+    {"id":7,"type":"timeseries","title":"Requests by provider","gridPos":{"h":8,"w":24,"x":0,"y":13},"targets":[{"expr":"gateway_provider_requests_total","legendFormat":"{{provider}}","refId":"A"}]},
+    {"id":8,"type":"stat","title":"Mean router decision (ms)","gridPos":{"h":5,"w":6,"x":0,"y":21},"targets":[{"expr":"gateway_router_decision_mean_ms","refId":"A"}]}
+  ],
+  "time":{"from":"now-1h","to":"now"}
+}

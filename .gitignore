@@ -1,0 +1,10 @@
+.venv*/
+.tmp/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.env
+*.db
+*.sqlite*
+eval/results/
+!.gitkeep

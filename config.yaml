@@ -1,0 +1,38 @@
+app:
+  api_key: "dev-key-change-me"
+  database_path: "./gateway.sqlite3"
+  max_request_bytes: 1048576
+  requests_per_minute: 60
+providers:
+# These rates are synthetic values for the mock demo and aren't real model prices.
+  - name: mock-primary
+    kind: mock
+    model: mock-fast
+    role: cheap
+    model_family: mock-fast-family
+    price_per_million_input_tokens: 0.10
+    price_per_million_output_tokens: 0.40
+    timeout_seconds: 10
+    retries: 1
+    mock:
+      latency_ms: 30
+      failure_rate: 0.0
+      failure_status: 503
+      tokens_per_response: 24
+  - name: mock-fallback
+    kind: mock
+    model: mock-strong
+    role: strong
+    model_family: mock-strong-family
+    price_per_million_input_tokens: 1.00
+    price_per_million_output_tokens: 4.00
+    timeout_seconds: 10
+    retries: 1
+    mock:
+      latency_ms: 60
+      failure_rate: 0.0
+      failure_status: 503
+      tokens_per_response: 32
+resilience:
+  circuit_failure_threshold: 3
+  circuit_recovery_seconds: 15

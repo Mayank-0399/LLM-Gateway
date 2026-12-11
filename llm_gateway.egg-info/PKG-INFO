@@ -1,0 +1,32 @@
+Metadata-Version: 2.4
+Name: llm-gateway
+Version: 0.1.0
+Summary: OpenAI-compatible LLM gateway with caching, routing, and measured tradeoffs
+Requires-Python: >=3.11
+Requires-Dist: fastapi<1,>=0.115
+Requires-Dist: uvicorn[standard]<1,>=0.30
+Requires-Dist: pydantic<3,>=2.8
+Requires-Dist: pyyaml<7,>=6
+Requires-Dist: httpx<1,>=0.27
+Provides-Extra: dev
+Requires-Dist: pytest<9,>=8; extra == "dev"
+Requires-Dist: ruff<1,>=0.6; extra == "dev"
+Requires-Dist: pre-commit<5,>=3.8; extra == "dev"
+Requires-Dist: openai<3,>=1.40; extra == "dev"
+Requires-Dist: httpx2<3,>=2.17; extra == "dev"
+Provides-Extra: semantic
+Requires-Dist: sentence-transformers<6,>=3; extra == "semantic"
+Provides-Extra: qdrant
+Requires-Dist: qdrant-client<2,>=1.13; extra == "qdrant"
+Provides-Extra: router
+Requires-Dist: scikit-learn<2,>=1.5; extra == "router"
+Requires-Dist: joblib<2,>=1.4; extra == "router"
+Provides-Extra: analysis
+Requires-Dist: matplotlib<4,>=3.9; extra == "analysis"
+Provides-Extra: loadtest
+Requires-Dist: locust<3,>=2.31; extra == "loadtest"
+Provides-Extra: otel
+Requires-Dist: opentelemetry-api<2,>=1.27; extra == "otel"
+Requires-Dist: opentelemetry-sdk<2,>=1.27; extra == "otel"
+Requires-Dist: opentelemetry-exporter-otlp-proto-http<2,>=1.27; extra == "otel"
+Requires-Dist: opentelemetry-instrumentation-fastapi<1,>=0.48b0; extra == "otel"

@@ -1,0 +1,29 @@
+app:
+  api_key: "dev-key-change-me"
+  database_path: "/data/gateway.sqlite3"
+  max_request_bytes: 1048576
+  requests_per_minute: 60
+  semantic_cache_enabled: true
+  semantic_cache_threshold: 0.90
+  semantic_cache_ttl_seconds: 86400
+  semantic_vector_backend: qdrant
+  qdrant_url: http://qdrant:6333
+  qdrant_collection: llm_gateway_cache
+providers:
+  - name: mock-cheap
+    kind: mock
+    model: mock-fast
+    role: cheap
+    model_family: mock
+    mock:
+      latency_ms: 30
+  - name: mock-strong
+    kind: mock
+    model: mock-strong
+    role: strong
+    model_family: mock
+    mock:
+      latency_ms: 60
+resilience:
+  circuit_failure_threshold: 3
+  circuit_recovery_seconds: 15

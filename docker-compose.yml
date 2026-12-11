@@ -1,0 +1,63 @@
+services:
+  gateway:
+    build:
+      context: .
+      args:
+        OPTIONAL_EXTRAS: ${GATEWAY_EXTRAS:-}
+    ports:
+      - "8000:8000"
+    environment:
+      GATEWAY_CONFIG: /app/config.yaml
+      GATEWAY_DATABASE_PATH: /data/gateway.sqlite3
+      GATEWAY_API_KEY: ${GATEWAY_API_KEY:-dev-key-change-me}
+      GATEWAY_API_KEYS: ${GATEWAY_API_KEYS:-}
+      GATEWAY_API_BUDGETS: ${GATEWAY_API_BUDGETS:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+    volumes:
+      - ${GATEWAY_CONFIG_FILE:-./config.yaml}:/app/config.yaml:ro
+      - gateway-data:/data
+      - model-cache:/root/.cache/huggingface
+    restart: unless-stopped
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    depends_on:
+      - gateway
+  grafana:
+    image: grafana/grafana:11.5.2
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+  mock-upstream:
+    build: .
+    profiles: [testing]
+    command: ["uvicorn", "gateway.mock_server:app", "--host", "0.0.0.0", "--port", "8001"]
+    ports:
+      - "8001:8001"
+    environment:
+      MOCK_PROVIDER_LATENCY_MS: ${MOCK_PROVIDER_LATENCY_MS:-25}
+      MOCK_PROVIDER_FAILURE_RATE: ${MOCK_PROVIDER_FAILURE_RATE:-0}
+      MOCK_PROVIDER_FAILURE_STATUS: ${MOCK_PROVIDER_FAILURE_STATUS:-503}
+      MOCK_PROVIDER_COMPLETION_TOKENS: ${MOCK_PROVIDER_COMPLETION_TOKENS:-24}
+      MOCK_PROVIDER_STREAM_FAILURE_AFTER_CHUNKS: ${MOCK_PROVIDER_STREAM_FAILURE_AFTER_CHUNKS:-0}
+    restart: unless-stopped
+volumes:
+  gateway-data:
+  prometheus-data:
+  grafana-data:
+  model-cache:

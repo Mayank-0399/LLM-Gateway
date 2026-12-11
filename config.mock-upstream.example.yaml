@@ -1,0 +1,30 @@
+app:
+  api_key: "dev-key-change-me"
+  database_path: "/data/gateway.sqlite3"
+  max_request_bytes: 1048576
+  requests_per_minute: 60
+providers:
+  - name: mock-http
+    kind: openai_compatible
+    model: mock-upstream
+    base_url: http://mock-upstream:8001/v1
+    role: cheap
+    model_family: mock-http
+    price_per_million_input_tokens: 0
+    price_per_million_output_tokens: 0
+    pricing_checked_at: "2026-12-01"
+    timeout_seconds: 2
+    retries: 2
+  - name: local-fallback
+    kind: mock
+    model: mock-safe-fallback
+    role: strong
+    model_family: mock-safe-fallback
+    price_per_million_input_tokens: 0
+    price_per_million_output_tokens: 0
+    mock:
+      latency_ms: 5
+      tokens_per_response: 24
+resilience:
+  circuit_failure_threshold: 3
+  circuit_recovery_seconds: 5

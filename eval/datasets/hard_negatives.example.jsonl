@@ -1,0 +1,12 @@
+{"id":"cancel-order","cluster_id":"order-cancel","query":"How do I cancel my order?","answer":"Cancel the order from Orders before it ships.","hard_negative":true}
+{"id":"cancel-subscription","cluster_id":"subscription-cancel","query":"How do I cancel my subscription?","answer":"Open Billing, choose Manage subscription, then Cancel.","hard_negative":true}
+{"id":"refund-14","cluster_id":"refund-14-days","query":"Can I get a refund after 14 days?","answer":"Refunds are available for 14 days.","hard_negative":true}
+{"id":"refund-30","cluster_id":"refund-30-days","query":"Can I get a refund after 30 days?","answer":"Refunds are available for 30 days.","hard_negative":true}
+{"id":"delete-with-backup","cluster_id":"delete-keep-backup","query":"Delete my account but keep a backup of my data.","answer":"Export a backup before requesting account deletion.","hard_negative":true}
+{"id":"delete-no-backup","cluster_id":"delete-no-backup","query":"Delete my account and do not keep a backup of my data.","answer":"Request deletion and opt out of any retained backup.","hard_negative":true}
+{"id":"reset-password","cluster_id":"password-reset","query":"How do I reset my password?","answer":"Use Forgot password on the sign-in page.","hard_negative":true}
+{"id":"reset-mfa","cluster_id":"mfa-reset","query":"How do I reset my multi-factor authentication?","answer":"Contact account support to re-enroll MFA after identity verification.","hard_negative":true}
+{"id":"cancel-renewal","cluster_id":"cancel-renewal","query":"How can I stop renewal but keep access until the end of the billing period?","answer":"Turn off renewal; paid access remains until the period ends.","hard_negative":true}
+{"id":"cancel-now","cluster_id":"cancel-now","query":"How can I cancel and lose access immediately?","answer":"Request immediate cancellation; access ends when cancellation completes.","hard_negative":true}
+{"id":"shipping-2","cluster_id":"shipping-2-days","query":"How long does shipping take, two days or more?","answer":"The selected service delivers in two days.","hard_negative":true}
+{"id":"shipping-5","cluster_id":"shipping-5-days","query":"How long does shipping take, five days or more?","answer":"The selected service delivers in five days.","hard_negative":true}
